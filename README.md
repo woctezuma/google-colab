@@ -2,31 +2,30 @@
 
 ![Examples of generated Steam banners](https://raw.githubusercontent.com/wiki/woctezuma/google-colab/img/generated_banners.jpg)
 
-The goal of these [Google Colab](https://colab.research.google.com/) notebooks is to capture the distribution of Steam banners and sample with a DCGAN.
+The goal of these [Google Colab](https://colab.research.google.com/) notebooks is to learn the distribution of Steam banners and to sample new ones with a DCGAN.
 
 ## Usage
 
--   Run [`download_steam_banners.ipynb`][download_steam_banners] to download Steam banners.
-[![Open In Colab][colab-badge]][download_steam_banners]
--   Run [`GAN.ipynb`][GAN] to train one of the suggested GANs, preferably DCGAN, to generate Steam banners.
-[![Open In Colab][colab-badge]][GAN]
+The notebooks form a pipeline:
 
-NB: If you need to pre-process data, e.g. to remove duplicates, have a look at [`remove_duplicates.ipynb`][duplicate-removal].
-[![Open In Colab][colab-badge]][duplicate-removal]
+1.  Run [`download_steam_banners.ipynb`][download_steam_banners] to download Steam banners.
+    [![Open In Colab][colab-badge]][download_steam_banners]
+2.  Optionally, pre-process the data with [`remove_duplicates.ipynb`][duplicate-removal], e.g. to remove duplicates.
+    [![Open In Colab][colab-badge]][duplicate-removal]
+3.  Run [`GAN.ipynb`][GAN] to train one of the suggested GANs, preferably DCGAN, to generate Steam banners.
+    [![Open In Colab][colab-badge]][GAN]
 
 ## Results
 
-The dataset consists of 27,974 Steam banners with RGB channels and resized from 460x215 to 28x28 resolution.
+The dataset consists of 27,974 Steam banners with RGB channels, resized from 460x215 to 28x28 resolution.
 For faster computations, the dataset is aggregated and stored as a NumPy structure (`.npy`) in a folder called `data/`.
- 
-A DCGAN model was trained for 500,000 updates with a mini-batch size of 128, which is about 2,300 epochs.
-After the training is done, the generator and discriminator networks are stored as `.hd5` files in a folder called `checkpoints/`.
 
-NB: A snapshot called `128x128.zip` with 31,723 Steam banners, saved as .jpg files, with RGB channels and resized to 128x128 resolution,
-is also [provided](https://github.com/woctezuma/download-steam-banners-data). The data comes from [another of my Github projects](https://github.com/woctezuma/download-steam-banners) based on Steam API instead of SteamSpy API.
-This dataset is not used here, due to constraints of Google Colab (available RAM, and computation time before the hosted 
-runtime is at risk to be killed), but it could be used in future projects such as StyleGAN for which image size is 
-expected to have square proportions and to be a power of 2.
+A DCGAN model was trained for 500,000 updates with a mini-batch size of 128, which is about 2,300 epochs.
+After training, the generator and discriminator networks are stored as `.hd5` files in a folder called `checkpoints/`.
+
+NB: A separate snapshot, `128x128.zip` (31,723 Steam banners saved as RGB `.jpg` files and resized to 128x128),
+is also [provided](https://github.com/woctezuma/download-steam-banners-data). It comes from [another project](https://github.com/woctezuma/download-steam-banners) based on the Steam API instead of the SteamSpy API.
+It is not used here due to Google Colab constraints (available RAM, and computation time before the hosted runtime is killed), but it could be used in future projects such as StyleGAN, for which image size is expected to have square proportions and to be a power of 2.
 
 ### Generated Steam banners
 
