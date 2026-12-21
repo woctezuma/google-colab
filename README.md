@@ -12,16 +12,27 @@ The notebooks form a pipeline:
     [![Open In Colab][colab-badge]][download_steam_banners]
 2.  Optionally, pre-process the data with [`remove_duplicates.ipynb`][duplicate-removal], e.g. to remove duplicates.
     [![Open In Colab][colab-badge]][duplicate-removal]
+
+    NB: this notebook is currently configured for Steam logos (640x360 PNG files in `original_steam_logos/`).
+    Adapt its input settings (archive name, folders, image size and extension) to the banners downloaded in step 1.
 3.  Run [`GAN.ipynb`][GAN] to train one of the suggested GANs, preferably DCGAN, to generate Steam banners.
     [![Open In Colab][colab-badge]][GAN]
+
+## Requirements
+
+The notebooks are designed to run on [Google Colab](https://colab.research.google.com/).
+`GAN.ipynb` uses Keras, with weight files saved using the `.weights.h5` extension, as expected by recent Keras versions.
 
 ## Results
 
 The dataset consists of 27,974 Steam banners with RGB channels, resized from 460x215 to 28x28 resolution.
 For faster computations, the dataset is aggregated and stored as a NumPy structure (`.npy`) in a folder called `data/`.
 
+NB: these results were obtained with the original settings (`header` 460x215 banners and 28x28 matrices).
+The notebooks now default to `capsule_616x353` banners resized to 215x215, with 56x56 data matrices.
+
 A DCGAN model was trained for 500,000 updates with a mini-batch size of 128, which is about 2,300 epochs.
-After training, the generator and discriminator networks are stored as `.hd5` files in a folder called `checkpoints/`.
+After training, the generator and discriminator networks are stored as `.weights.h5` files in a folder called `checkpoints/`.
 
 NB: A separate snapshot, `128x128.zip` (31,723 Steam banners saved as RGB `.jpg` files and resized to 128x128),
 is also [provided](https://github.com/woctezuma/download-steam-banners-data). It comes from [another project](https://github.com/woctezuma/download-steam-banners) based on the Steam API instead of the SteamSpy API.
